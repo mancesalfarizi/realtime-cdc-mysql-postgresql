@@ -1,0 +1,87 @@
+<svg width="100%" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>CDC pipeline: MySQL to PostgreSQL via Debezium and Kafka</title>
+  <desc>Horizontal CDC architecture. MySQL and PostgreSQL as cylinders, middle components as colored badges.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- ── DML pills above MySQL cx=80 ── -->
+  <rect x="7" y="26" width="46" height="18" rx="9" fill="#1D9E75" fill-opacity="0.15" stroke="#1D9E75" stroke-width="0.5"/>
+  <text x="30" y="38" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#0F6E56">INSERT</text>
+  <rect x="57" y="26" width="46" height="18" rx="9" fill="#BA7517" fill-opacity="0.15" stroke="#BA7517" stroke-width="0.5"/>
+  <text x="80" y="38" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#854F0B">UPDATE</text>
+  <rect x="107" y="26" width="46" height="18" rx="9" fill="#E24B4A" fill-opacity="0.15" stroke="#E24B4A" stroke-width="0.5"/>
+  <text x="130" y="38" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#A32D2D">DELETE</text>
+  <line x1="30" y1="45" x2="60" y2="118" stroke="#1D9E75" stroke-width="0.5" marker-end="url(#arrow)"/>
+  <line x1="80" y1="45" x2="80" y2="118" stroke="#BA7517" stroke-width="0.5" marker-end="url(#arrow)"/>
+  <line x1="130" y1="45" x2="100" y2="118" stroke="#E24B4A" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+  <!-- ── NODE 1: MySQL cylinder cx=80 ── -->
+  <rect x="44" y="120" width="72" height="80" rx="4" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+  <ellipse cx="80" cy="120" rx="36" ry="10" fill="#85B7EB" stroke="#185FA5" stroke-width="0.5"/>
+  <ellipse cx="80" cy="200" rx="36" ry="10" fill="#85B7EB" stroke="#185FA5" stroke-width="0.5"/>
+  <text x="80" y="152" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#0C447C">MY</text>
+  <text x="80" y="170" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#185FA5">SQL</text>
+  <text x="80" y="226" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#222">MySQL</text>
+  <text x="80" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Operational DB</text>
+  <text x="80" y="258" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Binlog enabled</text>
+
+  <!-- arrow 1→2 -->
+  <line x1="117" y1="160" x2="150" y2="160" stroke="#378ADD" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="133" y="150" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">binlog</text>
+
+  <!-- ── NODE 2: Debezium cx=202 ── -->
+  <circle cx="202" cy="160" r="46" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+  <text x="202" y="150" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#712B13">DBZ</text>
+  <text x="202" y="170" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#993C1D">Debezium</text>
+  <text x="202" y="226" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#222">Debezium</text>
+  <text x="202" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">MySQL connector</text>
+  <text x="202" y="258" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Emits change events</text>
+
+  <!-- arrow 2→3 -->
+  <line x1="250" y1="160" x2="282" y2="160" stroke="#D85A30" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="266" y="150" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">events</text>
+
+  <!-- ── NODE 3: Kafka cx=334 ── -->
+  <circle cx="334" cy="160" r="46" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text x="334" y="150" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">KFK</text>
+  <text x="334" y="170" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#5F5E5A">Kafka</text>
+  <text x="334" y="226" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#222">Apache Kafka</text>
+  <text x="334" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Message broker</text>
+  <text x="334" y="258" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Topics per table</text>
+
+  <!-- arrow 3→4 -->
+  <line x1="382" y1="160" x2="414" y2="160" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="398" y="150" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">SMT</text>
+
+  <!-- ── NODE 4: Kafka Connect cx=466 ── -->
+  <circle cx="466" cy="160" r="46" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text x="466" y="150" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#26215C">KCT</text>
+  <text x="466" y="170" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#534AB7">Connect</text>
+  <text x="466" y="226" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#222">Kafka Connect</text>
+  <text x="466" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">JDBC Sink</text>
+  <text x="466" y="258" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Unwrap + route</text>
+
+  <!-- arrow 4→5 -->
+  <line x1="514" y1="160" x2="546" y2="160" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="530" y="150" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">upsert</text>
+
+  <!-- ── NODE 5: PostgreSQL cylinder cx=614 ── -->
+  <rect x="578" y="120" width="72" height="80" rx="4" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+  <ellipse cx="614" cy="120" rx="36" ry="10" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.5"/>
+  <ellipse cx="614" cy="200" rx="36" ry="10" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.5"/>
+  <text x="614" y="152" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#085041">PG</text>
+  <text x="614" y="170" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#0F6E56">Postgres</text>
+  <text x="614" y="226" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="500" fill="#222">PostgreSQL</text>
+  <text x="614" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">Analytics replica</text>
+  <text x="614" y="258" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" fill="#555">AI &amp; reporting</text>
+
+  <!-- latency bar -->
+  <rect x="40" y="296" width="600" height="36" rx="8" fill="#1D9E75" fill-opacity="0.10" stroke="#1D9E75" stroke-width="0.5"/>
+  <circle cx="68" cy="314" r="12" fill="#1D9E75"/>
+  <text x="68" y="318" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="500" fill="#ffffff">~1s</text>
+  <text x="92" y="310" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#0F6E56">End-to-end latency: sub-second</text>
+  <text x="92" y="326" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#0F6E56">Zero custom code — fully config-driven via Kafka Connect REST API</text>
+</svg>
